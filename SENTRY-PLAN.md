@@ -31,7 +31,7 @@ Keep src/core pure and dependency-light (parse, score, render). Expose a ShipShe
 - [x] 2. Define core types for Commit, PullRequest, Issue, Risk, Rollback and ShipSheet; add fixtures
 - [x] 3. Implement git log/tag parser and unit tests for sample history
 - [x] 4. Add PR/issue adapter interface with local fixture and optional gh/git CLI adapter
-- [ ] 5. Implement change classification: feature, fix, breaking, docs, test, chore
+- [x] 5. Implement change classification: feature, fix, breaking, docs, test, chore
 - [ ] 6. Implement risk scoring from file breadth, breaking labels, test signals and recent churn
 - [ ] 7. Implement rollback generator from tags, migrations, config changes and feature flags
 - [ ] 8. Render deterministic Markdown and one-page HTML output

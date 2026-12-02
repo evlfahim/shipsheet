@@ -33,7 +33,7 @@ Keep src/core pure and dependency-light (parse, score, render). Expose a ShipShe
 - [x] 4. Add PR/issue adapter interface with local fixture and optional gh/git CLI adapter
 - [x] 5. Implement change classification: feature, fix, breaking, docs, test, chore
 - [x] 6. Implement risk scoring from file breadth, breaking labels, test signals and recent churn
-- [ ] 7. Implement rollback generator from tags, migrations, config changes and feature flags
+- [x] 7. Implement rollback generator from tags, migrations, config changes and feature flags
 - [ ] 8. Render deterministic Markdown and one-page HTML output
 - [ ] 9. Add CLI command: shipsheet generate --repo . --out dist/ship-note.html
 - [ ] 10. Add local web preview server that loads generated JSON and renders the sheet

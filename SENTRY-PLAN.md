@@ -39,4 +39,4 @@ Keep src/core pure and dependency-light (parse, score, render). Expose a ShipShe
 - [x] 10. Add local web preview server that loads generated JSON and renders the sheet
 - [x] 11. Add end-to-end fixture test: repo fixture -> JSON -> HTML/Markdown
 - [x] 12. Add plugin API module and a minimal VS Code extension skeleton
-- [ ] 13. Write README with install, run, generate, preview and plugin-wrapping instructions
+- [x] 13. Write README with install, run, generate, preview and plugin-wrapping instructions

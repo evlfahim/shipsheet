@@ -1,8 +1,34 @@
 # ShipSheet
 
-ShipSheet turns local commits, PRs and issues into a one-page **ship note** that explains why to ship, what could break, and how to roll back — better than a plain changelog because it carries intent, risk and rollback, not just a commit list.
+**ShipSheet turns local commits, PRs and issues into a one-page ship note that explains why to ship, what could break, and how to roll back.**
 
-Local-first: no cloud account required. Works offline against your git repo; optional `gh` CLI adapter for PRs/issues.
+Local-first: no cloud account, no SaaS — it reads your git repo (and optional PR/issue metadata) and renders a decision-ready one-pager you can paste into a release thread, a CI artifact or a webview.
+
+![ShipSheet desktop preview](docs/screenshots/desktop.png)
+
+![ShipSheet mobile preview](docs/screenshots/mobile.png)
+
+## Why it is better than the alternatives
+
+| Tool | What it gives you | What it misses |
+| --- | --- | --- |
+| Plain changelogs | A list of commits | Intent — *why* to ship |
+| Release-notes tools | Notes from a cloud account | Local-first, offline, no sign-up |
+| Issue trackers | Status of issues | Ship risk and rollback |
+| PR dashboards | PR activity | A decision-ready one-pager |
+
+ShipSheet combines all four: intent, risk and rollback in a single page.
+
+## Features
+
+- Local-first parsing of git log, branches, tags and PR/issue metadata
+- Grouped ship note: why ship, user impact, breaking changes, risks, rollback
+- Risk scoring (0–100) from file breadth, breaking labels, test signals and recent churn
+- Rollback plan generated from tags, migrations, config changes and feature flags
+- One-page HTML and Markdown output with a copyable summary
+- Offline-friendly CLI plus local web preview
+- Fixture-driven tests and deterministic output
+- Plugin-ready core API, separate from CLI/web UI
 
 ## Install
 
@@ -121,3 +147,7 @@ test/        Vitest suite + fixtures
 npm test        # run Vitest
 npm run build   # compile TypeScript
 ```
+
+## License
+
+ISC

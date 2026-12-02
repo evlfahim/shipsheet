@@ -6,6 +6,7 @@ import { loadGitHistory, loadTags } from '../core/git.js';
 import { resolveAdapter } from '../core/adapters.js';
 import { buildShipSheet } from '../core/generate.js';
 import { renderMarkdown, renderHtml } from '../core/render.js';
+import { startPreviewServer } from '../web/server.js';
 import type { Commit, PullRequest, Issue } from '../core/types.js';
 
 interface CliArgs {
@@ -16,6 +17,9 @@ interface CliArgs {
   from?: string;
   to?: string;
   fixtureDir?: string;
+  json?: string;
+  port?: number;
+  host?: string;
   help: boolean;
 }
 
@@ -41,6 +45,9 @@ function parseArgs(argv: string[]): CliArgs {
       case '--from': args.from = next(); break;
       case '--to': args.to = next(); break;
       case '--fixture-dir': args.fixtureDir = next(); break;
+      case '--json': args.json = next(); break;
+      case '--port': args.port = Number(next()); break;
+      case '--host': args.host = next(); break;
       case '--help': case '-h': args.help = true; break;
       default: throw new Error(`Unknown argument: ${a}`);
     }
@@ -53,6 +60,7 @@ const USAGE = `shipsheet — local-first release sheet generator
 Usage:
   shipsheet generate [--repo <path>] [--out <file>] [--format html|markdown|json]
                      [--from <ref>] [--to <ref>] [--fixture-dir <dir>]
+  shipsheet preview [--json <file>] [--port <n>] [--host <addr>]
 
 Options:
   --repo          Repository path (default: .)
@@ -61,6 +69,11 @@ Options:
   --from/--to     Commit range (default: full history)
   --fixture-dir   Load PRs/issues from local JSON fixtures instead of gh/empty
   -h, --help      Show this help
+
+Preview options:
+  --json          Generated ShipSheet JSON (default: dist/ship-note.json)
+  --port          Port (default: 4173)
+  --host          Host (default: 127.0.0.1)
 `;
 
 function defaultOut(format: string): string {
@@ -78,6 +91,14 @@ async function main(): Promise<void> {
   if (args.help || !args.command || args.command === 'help') {
     process.stdout.write(USAGE);
     process.exit(args.command ? 0 : 1);
+  }
+  if (args.command === 'preview') {
+    const jsonPath = args.json ?? 'dist/ship-note.json';
+    const { url } = await startPreviewServer({ jsonPath, port: args.port, host: args.host });
+    process.stdout.write(`Preview serving ${jsonPath} at ${url}\n`);
+    process.stdout.write('Press Ctrl+C to stop.\n');
+    await new Promise(() => {});
+    return;
   }
   if (args.command !== 'generate') throw new Error(`Unknown command: ${args.command}`);
 

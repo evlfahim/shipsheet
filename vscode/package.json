@@ -1,0 +1,34 @@
+{
+  "name": "shipsheet-vscode",
+  "displayName": "ShipSheet",
+  "description": "Generate a one-page ship note from local commits, PRs and issues",
+  "version": "0.1.0",
+  "publisher": "shipsheet",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:shipsheet.generate"
+  ],
+  "main": "./dist/vscode/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "shipsheet.generate",
+        "title": "ShipSheet: Generate Ship Note"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.4.0"
+  }
+}

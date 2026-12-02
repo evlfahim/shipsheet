@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pr-1",
+    "number": 1,
+    "title": "Add one-page ship note renderer",
+    "state": "merged",
+    "author": "Ada Lovelace",
+    "labels": ["feature"],
+    "mergedAt": "2026-11-28T10:30:00Z",
+    "commits": ["a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"]
+  },
+  {
+    "id": "pr-2",
+    "number": 2,
+    "title": "Drop legacy config format",
+    "state": "merged",
+    "author": "Alan Turing",
+    "labels": ["breaking"],
+    "mergedAt": "2026-11-26T08:30:00Z",
+    "commits": ["c3d4e5f60718293a4b5c6d7e8f90123456789ab1"]
+  }
+]

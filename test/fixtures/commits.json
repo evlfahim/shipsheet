@@ -1,0 +1,46 @@
+[
+  {
+    "hash": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+    "shortHash": "a1b2c3d",
+    "author": "Ada Lovelace",
+    "date": "2026-11-28T10:00:00Z",
+    "subject": "feat: add one-page ship note renderer",
+    "body": "",
+    "files": ["src/core/render.ts", "src/core/types.ts"],
+    "tags": [],
+    "labels": ["feature"]
+  },
+  {
+    "hash": "b2c3d4e5f60718293a4b5c6d7e8f90123456789a",
+    "shortHash": "b2c3d4e",
+    "author": "Grace Hopper",
+    "date": "2026-11-27T09:00:00Z",
+    "subject": "fix: handle empty git log",
+    "body": "",
+    "files": ["src/core/parse.ts"],
+    "tags": [],
+    "labels": ["fix"]
+  },
+  {
+    "hash": "c3d4e5f60718293a4b5c6d7e8f90123456789ab1",
+    "shortHash": "c3d4e5f",
+    "author": "Alan Turing",
+    "date": "2026-11-26T08:00:00Z",
+    "subject": "feat!: drop legacy config format",
+    "body": "BREAKING CHANGE: legacy config format removed",
+    "files": ["src/core/config.ts", "src/cli/index.ts", "README.md"],
+    "tags": ["v1.0.0"],
+    "labels": ["breaking"]
+  },
+  {
+    "hash": "d4e5f60718293a4b5c6d7e8f90123456789ab12c",
+    "shortHash": "d4e5f60",
+    "author": "Edsger Dijkstra",
+    "date": "2026-11-25T07:00:00Z",
+    "subject": "test: add fixture-driven parser tests",
+    "body": "",
+    "files": ["test/fixtures/commits.json"],
+    "tags": [],
+    "labels": ["test"]
+  }
+]

@@ -73,7 +73,7 @@ export class EmptyAdapter implements PRIssueAdapter {
 export function resolveAdapter(opts: { fixtureDir?: string; repo?: string } = {}): PRIssueAdapter {
   if (opts.fixtureDir) return new FixtureAdapter(opts.fixtureDir);
   try {
-    execFileSync('gh', ['--version'], { stdio: 'ignore' });
+    execFileSync('gh', ['pr', 'list', '--state', 'all', '--limit', '1'], { stdio: 'ignore' });
     return new GhCliAdapter(opts.repo);
   } catch {
     return new EmptyAdapter();

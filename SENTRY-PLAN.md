@@ -35,7 +35,7 @@ Keep src/core pure and dependency-light (parse, score, render). Expose a ShipShe
 - [x] 6. Implement risk scoring from file breadth, breaking labels, test signals and recent churn
 - [x] 7. Implement rollback generator from tags, migrations, config changes and feature flags
 - [x] 8. Render deterministic Markdown and one-page HTML output
-- [ ] 9. Add CLI command: shipsheet generate --repo . --out dist/ship-note.html
+- [x] 9. Add CLI command: shipsheet generate --repo . --out dist/ship-note.html
 - [ ] 10. Add local web preview server that loads generated JSON and renders the sheet
 - [ ] 11. Add end-to-end fixture test: repo fixture -> JSON -> HTML/Markdown
 - [ ] 12. Add plugin API module and a minimal VS Code extension skeleton

@@ -20,11 +20,19 @@ export function loadSheet(jsonPath: string): ShipSheet {
   return sheet;
 }
 
+/** Validate a port number (0 = ephemeral, allowed for tests). */
+export function validatePort(port: number): void {
+  if (typeof port !== 'number' || Number.isNaN(port) || !Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error(`Invalid port: ${port} (expected an integer between 0 and 65535)`);
+  }
+}
+
 /** Start a local preview server that renders a generated ShipSheet JSON. */
-export function startPreviewServer(opts: PreviewOptions): Promise<{ server: Server; url: string }> {
+export async function startPreviewServer(opts: PreviewOptions): Promise<{ server: Server; url: string }> {
   const jsonPath = resolve(opts.jsonPath);
   const port = opts.port ?? 4173;
   const host = opts.host ?? '127.0.0.1';
+  validatePort(port);
 
   const server = createServer((req, res) => {
     const url = new URL(req.url ?? '/', `http://${host}:${port}`);
@@ -56,7 +64,13 @@ export function startPreviewServer(opts: PreviewOptions): Promise<{ server: Serv
   });
 
   return new Promise((resolvePromise, reject) => {
-    server.once('error', reject);
+    server.once('error', (err: NodeJS.ErrnoException) => {
+      if (err && err.code === 'EADDRINUSE') {
+        reject(new Error(`Port ${port} is already in use. Try a different port with --port <n> or stop the process using it.`));
+      } else {
+        reject(err);
+      }
+    });
     server.listen(port, host, () => {
       const addr = server.address();
       const actualPort = typeof addr === 'object' && addr ? addr.port : port;

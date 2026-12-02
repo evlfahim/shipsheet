@@ -57,3 +57,32 @@ describe('web preview', () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe('port validation', () => {
+  it('rejects NaN and out-of-range ports', async () => {
+    const { validatePort } = await import('../src/web/server.js');
+    expect(() => validatePort(NaN)).toThrow(/Invalid port/);
+    expect(() => validatePort(-1)).toThrow(/Invalid port/);
+    expect(() => validatePort(65536)).toThrow(/Invalid port/);
+    expect(() => validatePort(3.5)).toThrow(/Invalid port/);
+    expect(() => validatePort(0)).not.toThrow();
+    expect(() => validatePort(4173)).not.toThrow();
+  });
+
+  it('rejects invalid port via startPreviewServer', async () => {
+    await expect(startPreviewServer({ jsonPath: 'x', port: NaN })).rejects.toThrow(/Invalid port/);
+  });
+
+  it('prints friendly EADDRINUSE hint', async () => {
+    const { mkdtempSync: mk, writeFileSync: wf } = await import('node:fs');
+    const { tmpdir: td } = await import('node:os');
+    const { join: jn } = await import('node:path');
+    const d = mk(jn(td(), 'shipsheet-eaddr-'));
+    const jp = jn(d, 's.json');
+    wf(jp, JSON.stringify({ risks: {}, summary: {} }));
+    const first = await startPreviewServer({ jsonPath: jp, port: 0 });
+    const p = (first.server.address() as { port: number }).port;
+    await expect(startPreviewServer({ jsonPath: jp, port: p })).rejects.toThrow(/already in use/);
+    await new Promise((r) => first.server.close(r));
+  });
+});

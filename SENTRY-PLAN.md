@@ -42,5 +42,5 @@ Keep src/core pure and dependency-light (parse, score, render). Expose a ShipShe
 - [x] 13. Write README with install, run, generate, preview and plugin-wrapping instructions
 - [x] 14. Fix range filtering in src/core/git.ts and fixture loading so --from alone and --from/--to with --fixture-dir both filter commits
 - [x] 15. Fix vscode/tsconfig.json moduleResolution (use node16/bundler) and install vscode/ dependencies so npm run compile works
-- [ ] 16. Validate --port (reject NaN/out-of-range) and print a friendly EADDRINUSE hint in the preview server
+- [x] 16. Validate --port (reject NaN/out-of-range) and print a friendly EADDRINUSE hint in the preview server
 - [ ] 17. Add generate-specific --help output and make the HTML title/generatedAt reflect repo/version

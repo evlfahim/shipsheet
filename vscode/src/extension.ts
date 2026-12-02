@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
-import { createShipSheetPlugin } from '../../src/plugin/index.js';
 
-export function activate(context: vscode.ExtensionContext): void {
+export async function activate(context: vscode.ExtensionContext): Promise<void> {
+  const { createShipSheetPlugin } = await import('../../src/plugin/index.js');
   const disposable = vscode.commands.registerCommand('shipsheet.generate', async () => {
     const folder = vscode.workspace.workspaceFolders?.[0];
     if (!folder) {
@@ -9,7 +9,7 @@ export function activate(context: vscode.ExtensionContext): void {
       return;
     }
     const plugin = createShipSheetPlugin({ repoPath: folder.uri.fsPath });
-    plugin.init(folder.uri.fsPath);
+    await plugin.init(folder.uri.fsPath);
     const sheet = await plugin.generate();
     const html = plugin.render('html', sheet);
     const panel = vscode.window.createWebviewPanel('shipsheet', 'Ship Sheet', vscode.ViewColumn.One, { enableScripts: true });

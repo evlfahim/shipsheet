@@ -17,7 +17,7 @@ describe('end-to-end fixture pipeline', () => {
       const sheet = JSON.parse(readFileSync(jsonPath, 'utf8')) as ShipSheet;
 
       // JSON shape
-      expect(sheet.version).toBe('1');
+      expect(sheet.version).toBe('v1.0.0');
       expect(sheet.commits.length).toBeGreaterThan(0);
       expect(sheet.risks.score).toBeGreaterThanOrEqual(0);
       expect(sheet.risks.score).toBeLessThanOrEqual(100);
@@ -38,10 +38,11 @@ describe('end-to-end fixture pipeline', () => {
       expect(renderHtml(sheet)).toBe(html);
       expect(renderMarkdown(sheet)).toBe(md);
 
-      // CLI-generated markdown matches core render of the same JSON
+      // CLI-generated markdown matches core render of the same JSON (ignoring the wall-clock timestamp)
       const mdPath = join(dir, 'note.md');
       execFileSync('node', [CLI, 'generate', '--fixture-dir', 'test/fixtures', '--format', 'markdown', '--out', mdPath], { stdio: 'pipe' });
-      expect(readFileSync(mdPath, 'utf8')).toBe(md);
+      const stripGenerated = (t: string) => t.replace(/^- Generated: .*$/m, '- Generated: <ts>');
+      expect(stripGenerated(readFileSync(mdPath, 'utf8'))).toBe(stripGenerated(md));
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

@@ -52,7 +52,9 @@ shipsheet generate --repo . --from v1.0.0 --to HEAD --format html
 shipsheet generate --fixture-dir test/fixtures --format json
 ```
 
-The generated note contains: why ship, user impact, breaking changes, risks (with a 0–100 score), rollback plan, PRs/issues and the commit list. Output is deterministic for a given input.
+The generated note contains: why ship, user impact, breaking changes, risks (with a 0–100 score), rollback plan, PRs/issues and the commit list. Output is deterministic for a given input. The HTML title and Markdown header reflect the repo name and version (derived from the newest tag, or `unreleased`), and `generatedAt` is the wall-clock generation time.
+
+Run `shipsheet generate --help` for generate-specific help (`shipsheet preview --help` for preview).
 
 ## Preview
 

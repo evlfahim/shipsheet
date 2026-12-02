@@ -48,7 +48,9 @@ export function createShipSheetPlugin(defaults: ShipSheetPluginOptions = {}): Sh
       from: opts.from,
       to: opts.to,
       tags,
-      generatedAt: opts.generatedAt,
+      generatedAt: opts.generatedAt ?? new Date().toISOString(),
+      version: opts.version,
+      repoName: opts.repoName,
     });
     lastSheet = sheet;
     return sheet;

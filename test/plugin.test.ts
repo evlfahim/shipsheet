@@ -8,14 +8,14 @@ describe('plugin API', () => {
     const plugin = createShipSheetPlugin({ fixtureDir: FIXTURES });
     plugin.init('.');
     const sheet = await plugin.generate({ fixtureDir: FIXTURES });
-    expect(sheet.version).toBe('1');
+    expect(sheet.version).toBe('v1.0.0');
     expect(sheet.commits.length).toBeGreaterThan(0);
     const md = plugin.render('markdown');
     expect(md).toContain('## Risks');
     const html = plugin.render('html');
     expect(html).toContain('<!DOCTYPE html>');
     const json = plugin.render('json');
-    expect(JSON.parse(json).version).toBe('1');
+    expect(JSON.parse(json).version).toBe('v1.0.0');
   });
 
   it('render throws when no sheet available', () => {

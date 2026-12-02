@@ -62,6 +62,7 @@ export interface ShipSheet {
   version: string;
   generatedAt: string;
   repoPath: string;
+  repoName: string;
   range: { from?: string; to?: string };
   summary: {
     whyShip: string;
@@ -80,4 +81,6 @@ export interface ShipSheetOptions {
   from?: string;
   to?: string;
   repoPath?: string;
+  version?: string;
+  repoName?: string;
 }

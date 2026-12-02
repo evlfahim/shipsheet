@@ -47,7 +47,7 @@ describe('web preview', () => {
   it('serves JSON at /sheet.json and health at /health', async () => {
     const j = await fetch(url + 'sheet.json');
     expect(j.status).toBe(200);
-    expect((await j.json()).version).toBe('1');
+    expect((await j.json()).version).toBe('unreleased');
     const h = await fetch(url + 'health');
     expect((await h.json()).ok).toBe(true);
   });

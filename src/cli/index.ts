@@ -76,6 +76,39 @@ Preview options:
   --host          Host (default: 127.0.0.1)
 `;
 
+const GENERATE_HELP = `shipsheet generate — build a one-page ship note from a repo
+
+Usage:
+  shipsheet generate [--repo <path>] [--out <file>] [--format html|markdown|json]
+                     [--from <ref>] [--to <ref>] [--fixture-dir <dir>]
+
+Options:
+  --repo          Repository path (default: .)
+  --out           Output file (default: dist/ship-note.<ext>)
+  --format        html (default) | markdown | json
+  --from          Start of commit range (exclusive; hash, tag or ISO date)
+  --to            End of commit range (inclusive; hash, tag or ISO date)
+  --fixture-dir   Load commits/PRs/issues from local JSON fixtures instead of git/gh
+  -h, --help      Show this help
+
+Examples:
+  shipsheet generate --repo . --out dist/ship-note.html
+  shipsheet generate --fixture-dir test/fixtures --format markdown
+  shipsheet generate --from v1.0.0 --to HEAD --format json
+`;
+
+const PREVIEW_HELP = `shipsheet preview — serve a generated ship note locally
+
+Usage:
+  shipsheet preview [--json <file>] [--port <n>] [--host <addr>]
+
+Options:
+  --json          Generated ShipSheet JSON (default: dist/ship-note.json)
+  --port          Port (default: 4173)
+  --host          Host (default: 127.0.0.1)
+  -h, --help      Show this help
+`;
+
 function defaultOut(format: string): string {
   const ext = format === 'markdown' ? 'md' : format;
   return `dist/ship-note.${ext}`;
@@ -88,6 +121,14 @@ function loadFixtureCommits(fixtureDir: string): Commit[] {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
+  if (args.help && args.command === 'generate') {
+    process.stdout.write(GENERATE_HELP);
+    process.exit(0);
+  }
+  if (args.help && args.command === 'preview') {
+    process.stdout.write(PREVIEW_HELP);
+    process.exit(0);
+  }
   if (args.help || !args.command || args.command === 'help') {
     process.stdout.write(USAGE);
     process.exit(args.command ? 0 : 1);

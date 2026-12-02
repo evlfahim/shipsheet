@@ -11,7 +11,7 @@ const sheet = buildShipSheet(commits, prs, issues, { generatedAt: '2026-11-28T00
 
 describe('buildShipSheet', () => {
   it('builds a deterministic sheet', () => {
-    expect(sheet.version).toBe('1');
+    expect(sheet.version).toBe('v1.0.0');
     expect(sheet.summary.whyShip).toBeTruthy();
     expect(sheet.changes.length).toBeGreaterThan(0);
     expect(sheet.risks.score).toBeGreaterThanOrEqual(0);
@@ -42,5 +42,26 @@ describe('renderHtml', () => {
   it('escapes HTML in content', () => {
     const html = renderHtml({ ...sheet, summary: { ...sheet.summary, whyShip: 'a <b> & "c"' } });
     expect(html).toContain('a &lt;b&gt; &amp; &quot;c&quot;');
+  });
+});
+
+describe('repo/version in output', () => {
+  it('HTML title and meta reflect repo and version', () => {
+    const html = renderHtml(sheet);
+    expect(html).toContain('<title>Ship Sheet — . v1.0.0</title>');
+    expect(html).toContain('Version v1.0.0');
+    expect(html).toContain('Generated 2026-11-28T00:00:00Z');
+  });
+
+  it('markdown header reflects repo and version', () => {
+    const md = renderMarkdown(sheet);
+    expect(md).toContain('# Ship Sheet — . v1.0.0');
+    expect(md).toContain('- Version: v1.0.0');
+  });
+
+  it('buildShipSheet derives repoName from repoPath', () => {
+    const s = buildShipSheet(commits, prs, issues, { repoPath: '/tmp/my-repo', generatedAt: '2026-11-28T00:00:00Z' });
+    expect(s.repoName).toBe('my-repo');
+    expect(s.version).toBe('v1.0.0');
   });
 });

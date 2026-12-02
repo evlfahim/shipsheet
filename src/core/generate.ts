@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import type { Commit, Issue, PullRequest, ShipSheet, ShipSheetOptions } from './types.js';
 import { classifyCommits } from './classify.js';
 import { scoreRisk } from './risk.js';
@@ -36,10 +37,15 @@ export function buildShipSheet(
   const tags = opts.tags ?? [...new Set(commits.flatMap((c) => c.tags))];
   const rollback = generateRollback(commits, tags);
   const breakingChanges = changes.find((c) => c.type === 'breaking')?.items ?? [];
+  const repoPath = opts.repoPath ?? '';
+  const repoName = opts.repoName ?? (repoPath ? basename(repoPath.replace(/[\\/]+$/, '')) : '');
+  const version = opts.version ?? tags[0] ?? 'unreleased';
+  const generatedAt = opts.generatedAt ?? new Date().toISOString();
   return {
-    version: '1',
-    generatedAt: opts.generatedAt ?? commits[0]?.date ?? new Date(0).toISOString(),
-    repoPath: opts.repoPath ?? '',
+    version,
+    generatedAt,
+    repoPath,
+    repoName,
     range: { from: opts.from, to: opts.to },
     summary: {
       whyShip: whyShip(changes),

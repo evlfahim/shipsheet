@@ -29,7 +29,7 @@ describe('CLI', () => {
       execFileSync('node', [CLI, 'generate', '--fixture-dir', 'test/fixtures', '--format', 'json', '--out', json]);
       expect(readFileSync(md, 'utf8')).toContain('# Ship Sheet');
       const sheet = JSON.parse(readFileSync(json, 'utf8'));
-      expect(sheet.version).toBe('1');
+      expect(sheet.version).toBe('v1.0.0');
       expect(sheet.commits.length).toBeGreaterThan(0);
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -60,6 +60,32 @@ describe('CLI range filtering with fixtures', () => {
       expect(sheet.commits.map((c: any) => c.shortHash)).toEqual(['c3d4e5f']);
     } finally {
       rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('CLI help', () => {
+  it('generate --help prints generate-specific help', () => {
+    const out = execFileSync('node', [CLI, 'generate', '--help'], { encoding: 'utf8' });
+    expect(out).toContain('shipsheet generate');
+    expect(out).toContain('--fixture-dir');
+    expect(out).not.toContain('Preview options');
+  });
+
+  it('preview --help prints preview-specific help', () => {
+    const out = execFileSync('node', [CLI, 'preview', '--help'], { encoding: 'utf8' });
+    expect(out).toContain('shipsheet preview');
+    expect(out).toContain('--port');
+    expect(out).not.toContain('--fixture-dir');
+  });
+
+  it('no command prints global help and exits 1', () => {
+    try {
+      execFileSync('node', [CLI], { encoding: 'utf8', stdio: 'pipe' });
+      expect.unreachable();
+    } catch (e: any) {
+      expect(e.status).toBe(1);
+      expect(e.stdout.toString()).toContain('Usage:');
     }
   });
 });

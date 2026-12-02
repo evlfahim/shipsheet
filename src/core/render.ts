@@ -11,9 +11,11 @@ function riskBadge(level: string): string {
 /** Render a ShipSheet as deterministic Markdown. */
 export function renderMarkdown(sheet: ShipSheet): string {
   const lines: string[] = [];
-  lines.push(`# Ship Sheet`);
+  lines.push(`# Ship Sheet — ${sheet.repoName || 'repo'} ${sheet.version}`);
   lines.push('');
   lines.push(`- Generated: ${sheet.generatedAt}`);
+  lines.push(`- Repo: ${sheet.repoName || sheet.repoPath || 'unknown'}`);
+  lines.push(`- Version: ${sheet.version}`);
   if (sheet.range.from || sheet.range.to) lines.push(`- Range: ${sheet.range.from ?? 'start'}..${sheet.range.to ?? 'HEAD'}`);
   lines.push(`- Risk: ${sheet.risks.level.toUpperCase()} (${sheet.risks.score}/100)`);
   lines.push('');
@@ -86,7 +88,7 @@ export function renderHtml(sheet: ShipSheet): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ship Sheet — ${esc(sheet.range.to ?? 'release')}</title>
+<title>Ship Sheet — ${esc(sheet.repoName || 'repo')} ${esc(sheet.version)}</title>
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
@@ -108,8 +110,8 @@ export function renderHtml(sheet: ShipSheet): string {
 </head>
 <body>
 <div class="copy"><button onclick="navigator.clipboard.writeText(document.getElementById('summary-text').innerText)">Copy summary</button></div>
-<h1>Ship Sheet</h1>
-<div class="meta">Generated ${esc(sheet.generatedAt)} · Range ${range} · <span class="badge">${esc(riskBadge(sheet.risks.level))} ${sheet.risks.score}/100</span></div>
+<h1>Ship Sheet <span class="muted">— ${esc(sheet.repoName || 'repo')} ${esc(sheet.version)}</span></h1>
+<div class="meta">Generated ${esc(sheet.generatedAt)} · Repo ${esc(sheet.repoName || sheet.repoPath || 'unknown')} · Version ${esc(sheet.version)} · Range ${range} · <span class="badge">${esc(riskBadge(sheet.risks.level))} ${sheet.risks.score}/100</span></div>
 <div class="summary" id="summary-text">
   <h2>Why ship</h2>
   <p>${esc(sheet.summary.whyShip)}</p>

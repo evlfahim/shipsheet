@@ -27,7 +27,7 @@ TypeScript/Node CLI with Vitest, plain HTML/CSS/JS local preview, no paid servic
 Keep src/core pure and dependency-light (parse, score, render). Expose a ShipSheetPlugin interface: init(repoPath), generate(options), render(format). Wrap it as a VS Code extension command, a GitHub/GitLab CI step, or a local web app without changing the core.
 
 ## Steps
-- [ ] 1. npm init and add TypeScript, Vitest, and a src/core + src/cli + src/web layout; run npm test
+- [x] 1. npm init and add TypeScript, Vitest, and a src/core + src/cli + src/web layout; run npm test
 - [ ] 2. Define core types for Commit, PullRequest, Issue, Risk, Rollback and ShipSheet; add fixtures
 - [ ] 3. Implement git log/tag parser and unit tests for sample history
 - [ ] 4. Add PR/issue adapter interface with local fixture and optional gh/git CLI adapter

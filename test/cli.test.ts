@@ -36,3 +36,30 @@ describe('CLI', () => {
     }
   });
 });
+
+describe('CLI range filtering with fixtures', () => {
+  it('--from alone filters fixture commits', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'shipsheet-'));
+    try {
+      const json = join(dir, 'note.json');
+      execFileSync('node', [CLI, 'generate', '--fixture-dir', 'test/fixtures', '--from', 'c3d4e5f60718293a4b5c6d7e8f90123456789ab1', '--format', 'json', '--out', json]);
+      const sheet = JSON.parse(readFileSync(json, 'utf8'));
+      expect(sheet.commits.length).toBe(2);
+      expect(sheet.commits.map((c: any) => c.shortHash)).toEqual(['a1b2c3d', 'b2c3d4e']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('--from/--to with --fixture-dir filters commits', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'shipsheet-'));
+    try {
+      const json = join(dir, 'note.json');
+      execFileSync('node', [CLI, 'generate', '--fixture-dir', 'test/fixtures', '--from', 'd4e5f60718293a4b5c6d7e8f90123456789ab12c', '--to', 'c3d4e5f60718293a4b5c6d7e8f90123456789ab1', '--format', 'json', '--out', json]);
+      const sheet = JSON.parse(readFileSync(json, 'utf8'));
+      expect(sheet.commits.map((c: any) => c.shortHash)).toEqual(['c3d4e5f']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

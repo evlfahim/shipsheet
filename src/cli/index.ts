@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadGitHistory, loadTags } from '../core/git.js';
+import { loadGitHistory, loadTags, filterCommitsByRange } from '../core/git.js';
 import { resolveAdapter } from '../core/adapters.js';
 import { buildShipSheet } from '../core/generate.js';
 import { renderMarkdown, renderHtml } from '../core/render.js';
@@ -106,7 +106,7 @@ async function main(): Promise<void> {
   let commits: Commit[];
   let tags: string[];
   if (args.fixtureDir) {
-    commits = loadFixtureCommits(args.fixtureDir);
+    commits = filterCommitsByRange(loadFixtureCommits(args.fixtureDir), args.from, args.to);
     tags = [...new Set(commits.flatMap((c) => c.tags))];
   } else {
     commits = loadGitHistory(repoPath, { from: args.from, to: args.to });

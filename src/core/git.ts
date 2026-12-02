@@ -53,9 +53,44 @@ function tagsFor(repoPath: string, hash: string): string[] {
   return parseTags(out);
 }
 
+function findCommitIndex(commits: Commit[], ref: string): number {
+  return commits.findIndex((c) => c.hash === ref || c.shortHash === ref || c.tags.includes(ref));
+}
+
+/**
+ * Filter commits (newest-first) by a from/to range. Refs may be full/short hashes,
+ * tags or ISO dates. `from` is exclusive (commits newer than it), `to` is inclusive
+ * (commits older than or equal to it).
+ */
+export function filterCommitsByRange(commits: Commit[], from?: string, to?: string): Commit[] {
+  let start = 0;
+  let end = commits.length;
+  if (from) {
+    const idx = findCommitIndex(commits, from);
+    if (idx >= 0) end = idx;
+    else {
+      const d = Date.parse(from);
+      if (Number.isNaN(d)) throw new Error(`--from ref not found in commits: ${from}`);
+      const idx2 = commits.findIndex((c) => Date.parse(c.date) <= d);
+      end = idx2 >= 0 ? idx2 : commits.length;
+    }
+  }
+  if (to) {
+    const idx = findCommitIndex(commits, to);
+    if (idx >= 0) start = idx;
+    else {
+      const d = Date.parse(to);
+      if (Number.isNaN(d)) throw new Error(`--to ref not found in commits: ${to}`);
+      const idx2 = commits.findIndex((c) => Date.parse(c.date) > d);
+      start = idx2 >= 0 ? idx2 : 0;
+    }
+  }
+  return commits.slice(start, end);
+}
+
 /** Load commits for a repo (optionally within from..to range). */
 export function loadGitHistory(repoPath: string, opts: { from?: string; to?: string } = {}): Commit[] {
-  const range = opts.from && opts.to ? `${opts.from}..${opts.to}` : opts.to ? `${opts.to}` : undefined;
+  const range = opts.from && opts.to ? `${opts.from}..${opts.to}` : opts.from ? `${opts.from}..HEAD` : opts.to ? `${opts.to}` : undefined;
   const args = ['log', `--format=${LOG_FORMAT}`];
   if (range) args.push(range);
   const raw = git(repoPath, args);

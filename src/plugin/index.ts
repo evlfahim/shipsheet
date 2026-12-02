@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { loadGitHistory, loadTags } from '../core/git.js';
+import { loadGitHistory, loadTags, filterCommitsByRange } from '../core/git.js';
 import { resolveAdapter } from '../core/adapters.js';
 import { buildShipSheet } from '../core/generate.js';
 import { renderHtml, renderMarkdown } from '../core/render.js';
@@ -34,7 +34,7 @@ export function createShipSheetPlugin(defaults: ShipSheetPluginOptions = {}): Sh
     let commits: Commit[];
     let tags: string[];
     if (opts.fixtureDir) {
-      commits = loadFixtureCommits(opts.fixtureDir);
+      commits = filterCommitsByRange(loadFixtureCommits(opts.fixtureDir), opts.from, opts.to);
       tags = [...new Set(commits.flatMap((c) => c.tags))];
     } else {
       commits = loadGitHistory(repo, { from: opts.from, to: opts.to });
